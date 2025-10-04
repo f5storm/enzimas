@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enzimas: Os Catalisadores da Vida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* == Theme Colors for Enzymes == */
+            --fundamentos-color: #3b82f6;      /* Blue for Fundamentals */
+            --mecanismo-color: #8b5cf6;       /* Purple for Mechanism/Classification */
+            --aplicacoes-color: #14b8a6;      /* Teal for Applications/Clinical */
+
+            /* Glow/Highlight Colors for light theme */
+            --fundamentos-glow: rgba(59, 130, 246, 0.2);
+            --mecanismo-glow: rgba(139, 92, 246, 0.2);
+            --aplicacoes-glow: rgba(20, 184, 166, 0.2);
+            
+            /* Theme Border Colors for light theme */
+            --fundamentos-border: rgba(59, 130, 246, 0.4);
+            --mecanismo-border: rgba(139, 92, 246, 0.4);
+            --aplicacoes-border: rgba(20, 184, 166, 0.4);
+
+            /* Light Theme Palette */
+            --bg-main: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: var(--text-primary);
+            overflow-x: hidden;
+            background-color: var(--bg-main);
+            transition: background-color 0.5s ease-in-out; /* For quiz feedback */
+        }
+        
+        /* == Background color flash for Quiz == */
+        body.correct-bg { background-color: #dcfce7; }
+        body.incorrect-bg { background-color: #fee2e2; }
+
+        /* Animated background shapes */
+        .background-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: -2;
+        }
+        .light-bubble {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.15; 
+            animation: moveBubble 35s infinite alternate;
+        }
+        .light-bubble.b1 { width: 45vw; height: 45vw; top: 5%; left: -10%; background: var(--fundamentos-color); animation-duration: 40s; }
+        .light-bubble.b2 { width: 45vw; height: 45vw; top: 40%; left: 70%; background: var(--aplicacoes-color); animation-duration: 35s; }
+        .light-bubble.b3 { width: 50vw; height: 50vw; top: 60%; left: 10%; background: var(--mecanismo-color); animation-duration: 45s; }
+
+        @keyframes moveBubble {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(15vw, -20vh) scale(1.2); }
+        }
+        
+        /* Dynamic background glows for transitions */
+        .dynamic-bg-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 150vmax;
+            height: 150vmax;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: -1;
+        }
+        #bg-fundamentos { background-color: var(--fundamentos-color); }
+        #bg-mecanismo-classificacao { background-color: var(--mecanismo-color); }
+        #bg-aplicacoes-regulacao { background-color: var(--aplicacoes-color); }
+
+        .section-container {
+            width: 100%;
+            padding: 7rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+        
+        #hero { 
+            min-height: 90vh; 
+            padding-top: 2rem; 
+            padding-bottom: 2rem;
+        }
+        #hero h1 { 
+            font-size: clamp(2.8rem, 7vw, 5rem); 
+            font-weight: 800; 
+            letter-spacing: -0.05em; 
+            text-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+        #hero p { 
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem); 
+            max-width: 650px; 
+            color: var(--text-secondary);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 1200px;
+            width: 100%;
+            overflow: hidden;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .section-header-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-header-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+            z-index: 1;
+        }
+        .section-header-card > * {
+             position: relative;
+             z-index: 2;
+        }
+        .section-header-card .section-title {
+            margin-bottom: 1rem;
+        }
+        #hero .section-header-card { margin-bottom: 0; } 
+
+        .section-title { font-size: clamp(2.2rem, 5.5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; color: var(--text-primary); position: relative; }
+        .section-subtitle { 
+            font-size: clamp(1rem, 2vw, 1.2rem); 
+            max-width: 700px; 
+            color: var(--text-secondary); 
+            margin-bottom: 0;
+            margin-left: auto; 
+            margin-right: auto; 
+        }
+
+        .topics-grid {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .topic-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .topic-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .topic-card:nth-child(1) { transition-delay: 0.05s; }
+        .topic-card:nth-child(2) { transition-delay: 0.1s; }
+        .topic-card:nth-child(3) { transition-delay: 0.15s; }
+        .topic-card:nth-child(4) { transition-delay: 0.2s; }
+        .topic-card:nth-child(5) { transition-delay: 0.25s; }
+
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+            transition: box-shadow 0.4s ease;
+            z-index: 1;
+        }
+        
+        .topic-card:hover::before { 
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+        }
+        
+        .topic-card > div {
+            position: relative;
+            z-index: 2;
+        }
+
+        .topic-card:hover { 
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3); 
+        }
+        
+        .topic-card .summary { 
+            color: var(--text-primary);
+            text-shadow: none;
+            font-size: 1.125rem; 
+            font-weight: 600; 
+            padding: 1.5rem; 
+            cursor: pointer; 
+            outline: none; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .topic-card .summary::after { 
+            content: '+'; 
+            font-size: 1.5rem; 
+            font-weight: 400; 
+            color: var(--text-secondary);
+            text-shadow: none;
+            transition: transform 0.3s ease-in-out; 
+        }
+        .topic-card.is-open > .summary::after { transform: rotate(45deg); }
+        .topic-card.is-open > .summary { 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+        }
+        
+        .topic-content-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .topic-content { 
+            padding: 1.5rem; 
+            font-size: 0.95rem; 
+            color: var(--text-secondary);
+            text-shadow: none;
+        }
+
+        .image-bubble {
+            position: relative;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 1.25rem;
+            padding: 0.75rem;
+            margin-top: 1rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .image-bubble:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        .image-bubble svg {
+            width: 100%;
+            height: auto;
+            border-radius: 0.75rem;
+            display: block;
+        }
+        
+        #fundamentos .topic-card.is-open {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08), inset 0 0 0 2px var(--fundamentos-border);
+        }
+        #mecanismo-classificacao .topic-card.is-open {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08), inset 0 0 0 2px var(--mecanismo-border);
+        }
+        #aplicacoes-regulacao .topic-card.is-open {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08), inset 0 0 0 2px var(--aplicacoes-border);
+        }
+        
+        #fundamentos .topic-card.is-open:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1), inset 0 0 0 2px rgba(59, 130, 246, 0.6);
+        }
+        #mecanismo-classificacao .topic-card.is-open:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1), inset 0 0 0 2px rgba(139, 92, 246, 0.6);
+        }
+        #aplicacoes-regulacao .topic-card.is-open:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1), inset 0 0 0 2px rgba(20, 184, 166, 0.6);
+        }
+        
+        .term { 
+            text-decoration: none; 
+            cursor: pointer; 
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 0.7rem;
+            transition: all 0.2s ease-in-out;
+            text-shadow: none;
+        }
+        #fundamentos .term { background-color: var(--fundamentos-glow); color: #1d4ed8; }
+        #mecanismo-classificacao .term { background-color: var(--mecanismo-glow); color: #6d28d9; }
+        #aplicacoes-regulacao .term { background-color: var(--aplicacoes-glow); color: #0f766e; }
+        .term:hover { 
+            filter: brightness(1.15); 
+        }
+
+        /* Modal Styling */
+        #modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(248, 250, 252, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+            z-index: 1000;
+        }
+        #modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.4s ease;
+        }
+        
+        #modal-content {
+            background: rgba(255, 255, 255, 0.55); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+            border-radius: 2rem;
+            position: relative;
+            width: 90%;
+            max-width: 500px;
+            transform: scale(0.95);
+            transition: transform 0.4s ease;
+            overflow: hidden; 
+        }
+        
+        #modal-content.image-modal {
+             max-width: 850px;
+        }
+        
+        #modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+            z-index: 1;
+        }
+
+        #modal-overlay.visible #modal-content { 
+            transform: scale(1);
+        }
+        
+        #modal-content.theme-fundamentos { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15), inset 0 0 0 2px var(--fundamentos-border); }
+        #modal-content.theme-mecanismo-classificacao { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15), inset 0 0 0 2px var(--mecanismo-border); }
+        #modal-content.theme-aplicacoes-regulacao { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15), inset 0 0 0 2px var(--aplicacoes-border); }
+        
+        #modal-header, #modal-description {
+            position: relative;
+            z-index: 2;
+        }
+
+        #modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            text-align: center;
+            padding: 1.5rem 3.5rem;
+        }
+        
+        #modal-title { 
+            font-size: 1.75rem; 
+            font-weight: 700; 
+            text-shadow: none;
+        }
+        #modal-header.theme-fundamentos #modal-title { color: var(--fundamentos-color); }
+        #modal-header.theme-mecanismo-classificacao #modal-title { color: var(--mecanismo-color); }
+        #modal-header.theme-aplicacoes-regulacao #modal-title { color: var(--aplicacoes-color); }
+        
+        #modal-description { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; padding: 1.5rem 2rem 2rem 2rem; }
+        
+        #modal-image-container {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+        #modal-image-container svg {
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+        }
+
+        #modal-close-btn {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: rgba(0,0,0,0.05);
+            border: none;
+            border-radius: 50%;
+            width: 2.5rem; height: 2.5rem;
+            cursor: pointer; 
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            z-index: 3;
+        }
+        #modal-close-btn:hover { background: rgba(0,0,0,0.1); transform: scale(1.1); }
+        
+        .footer-signature { text-align: center; padding: 4rem 1rem; background-color: transparent; color: #94a3b8; }
+        ul { list-style-position: inside; padding-left: 0.5rem;}
+        li { margin-bottom: 0.5rem; }
+
+        /* == Quiz Styles == */
+        #quiz-section {
+             background: rgba(255, 255, 255, 0.2);
+             backdrop-filter: blur(15px);
+             -webkit-backdrop-filter: blur(15px);
+             border-top: 1px solid rgba(255, 255, 255, 0.3);
+             padding-bottom: 4rem;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        #progress-bar-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 9999px;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        #progress-bar-fill {
+            height: 1.5rem;
+            background: linear-gradient(90deg, #3b82f6, #14b8a6);
+            border-radius: 9999px;
+            transition: width 0.5s ease-in-out;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+        }
+        #progress-label {
+            text-align: center;
+            margin-top: 0.75rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        /* New Question Counter Display */
+        #question-counter-display {
+            position: absolute;
+            top: 2.5rem;
+            right: 2.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        #question-counter-display.facil-bg { background-color: #22c55e; }
+        #question-counter-display.media-bg { background-color: #f59e0b; }
+        #question-counter-display.dificil-bg { background-color: #ef4444; }
+        
+        /* Timer Display Styles */
+        #timer-display {
+            position: absolute;
+            top: 2.5rem;
+            left: 2.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.4);
+            border: 3px solid var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        #timer-display.warning {
+            border-color: #f59e0b;
+            color: #b45309;
+            transform: scale(1.1);
+        }
+        #timer-display.danger {
+            border-color: #ef4444;
+            color: #991b1b;
+            transform: scale(1.1);
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        
+        #quiz-question {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            padding: 0 96px; /* Space for timer and difficulty */
+            text-align: center;
+        }
+        
+        #quiz-options {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            background-color: rgba(255,255,255,0.7);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.2s ease-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.07);
+            will-change: transform, box-shadow;
+        }
+
+        .quiz-option:hover {
+            transform: translateY(-3px);
+            background-color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quiz-option.disabled { cursor: not-allowed; opacity: 0.7; }
+        .quiz-option.correct-answer {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+            color: #15803d;
+            font-weight: 600;
+        }
+        .quiz-option.incorrect-answer {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+            color: #b91c1c;
+            font-weight: 600;
+        }
+        
+        /* === NEW AND MODIFIED BUTTON STYLES === */
+        #quiz-start-btn, #restart-quiz-btn {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 1rem;
+            font-size: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #quiz-start-btn { color: var(--text-primary); }
+        #quiz-start-btn:disabled { 
+            cursor: not-allowed; 
+            background: rgba(226, 232, 240, 0.5);
+            color: #94a3b8;
+        }
+
+        #restart-quiz-btn {
+            color: var(--mecanismo-color);
+            margin-top: 2rem;
+        }
+        
+        #reset-progress-btn {
+            color: #475569; /* slate-600 */
+            background: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        #quiz-start-btn:hover, #restart-quiz-btn:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        #reset-progress-btn:hover {
+             color: var(--text-primary);
+             text-decoration: underline;
+        }
+        /* === END NEW STYLES === */
+        
+        #quiz-results { text-align: center; }
+        
+        #quiz-results h3 {
+             font-size: 2rem;
+             font-weight: 700;
+             margin-bottom: 1.5rem;
+        }
+
+        #quiz-percentage {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .results-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .stat-correct, .stat-incorrect {
+            font-weight: 600;
+            color: var(--text-primary);
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .stat-correct { background-color: rgba(34, 197, 94, 0.25); }
+        .stat-incorrect { background-color: rgba(239, 68, 68, 0.25); }
+        
+        #missed-topics-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .missed-topic-bubble {
+            background-color: #f1f5f9;
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .missed-topic-bubble:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .missed-topic-bubble.visited-topic {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+            color: #166534;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="background-container">
+        <div class="light-bubble b1"></div>
+        <div class="light-bubble b2"></div>
+        <div class="light-bubble b3"></div>
+        <div class="dynamic-bg-glow" id="bg-fundamentos"></div>
+        <div class="dynamic-bg-glow" id="bg-mecanismo-classificacao"></div>
+        <div class="dynamic-bg-glow" id="bg-aplicacoes-regulacao"></div>
+    </div>
+
+    <section id="hero" class="section-container">
+        <div class="section-header-card">
+            <h1>Enzimas: Os Catalisadores da Vida</h1>
+            <p class="mt-4">Uma jornada interativa sobre as proteínas que aceleram as reações químicas, desde sua estrutura fundamental até seu papel crucial na medicina diagnóstica.</p>
+        </div>
+    </section>
+    
+    <section id="fundamentos" class="section-container">
+        <div class="section-header-card">
+            <h2 class="section-title">Fundamentos das Enzimas</h2>
+            <p class="section-subtitle">A base de toda a vida. As enzimas são as mestres da eficiência, orquestrando as inúmeras reações que sustentam um organismo.</p>
+        </div>
+        <div class="topics-grid">
+            <div class="topic-card" id="topic-conceito-funcao">
+                <div class="summary">Conceito e Função</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                        <ul>
+                            <li>Enzimas são, em sua maioria, <span class="term" data-description="Macromoléculas biológicas compostas por cadeias de aminoácidos, essenciais para a estrutura, função e regulação dos tecidos e órgãos do corpo.">proteínas</span> que atuam como <span class="term" data-description="Substâncias que aceleram uma reação química diminuindo sua energia de ativação, sem serem consumidas no processo.">catalisadores biológicos</span>.</li>
+                            <li>Sua principal função é aumentar drasticamente a velocidade das reações químicas, diminuindo a <span class="term" data-description="A quantidade mínima de energia necessária para que os reagentes se transformem em produtos. As enzimas reduzem essa 'barreira' energética.">energia de ativação</span>.</li>
+                            <li>Apresentam altíssima <span class="term" data-description="Característica da enzima de atuar sobre um substrato específico (ou um grupo muito restrito de substratos), ignorando outras moléculas.">especificidade</span>, ligando-se apenas a moléculas-alvo chamadas substratos.</li>
+                             <li>A equação geral de uma reação enzimática é: E (Enzima) + S (Substrato) ⇌ ES (Complexo) → E + P (Produto).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="topic-card" id="topic-estrutura-componentes">
+                <div class="summary">Estrutura e Componentes</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                        Muitas enzimas precisam de componentes não proteicos para funcionar:
+                        <ul>
+                            <li><b><span class="term" data-description="A parte puramente proteica de uma enzima, que é cataliticamente inativa por si só.">Apoenzima</span>:</b> A parte proteica inativa da enzima.</li>
+                            <li><b><span class="term" data-description="Um íon inorgânico, como Fe2+, Mg2+ ou Zn2+, que é necessário para a atividade de uma enzima.">Cofator</span>:</b> Um íon inorgânico (ex: Mg²⁺, Zn²⁺) essencial para a catálise.</li>
+                            <li><b><span class="term" data-description="Uma molécula orgânica ou metalorgânica complexa que atua como um transportador transitório de grupos funcionais. Muitas vitaminas são precursoras de coenzimas.">Coenzima</span>:</b> Uma molécula orgânica complexa que auxilia a enzima.</li>
+                            <li><b><span class="term" data-description="A enzima completa e cataliticamente ativa, composta pela apoenzima e seus cofatores e/ou coenzimas.">Holoenzima</span>:</b> O complexo ativo formado pela apoenzima ligada a seus cofatores/coenzimas.</li>
+                        </ul>
+                         <div class="image-bubble" data-img-svg="true" data-img-alt="Diagrama da Holoenzima" data-img-description="Este diagrama ilustra a formação de uma enzima ativa (Holoenzima). A Apoenzima, que é a parte proteica inativa, combina-se com uma Coenzima (um componente não proteico) para formar a Holoenzima, que é a forma completa e cataliticamente ativa da enzima.">
+                           <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" class="font-sans">
+                                <title>Formação da Holoenzima</title>
+                                <!-- Apoenzima -->
+                                <path d="M100,50 C20,50 20,150 100,150 L100,120 C45,120 45,80 100,80 Z" fill="#dc2626"/>
+                                <text x="60" y="170" text-anchor="middle" font-size="14" font-weight="bold">apoenzima</text>
+                                <text x="60" y="188" text-anchor="middle" font-size="12">(Inativa)</text>
+                                <!-- Coenzima -->
+                                <ellipse cx="160" cy="100" rx="30" ry="25" fill="#3b82f6"/>
+                                <text x="160" y="145" text-anchor="middle" font-size="14" font-weight="bold">coenzima</text>
+                                <!-- Holoenzima -->
+                                <g transform="translate(240, 0)">
+                                    <path d="M100,50 C20,50 20,150 100,150 L100,120 C45,120 45,80 100,80 Z" fill="#dc2626"/>
+                                    <ellipse cx="75" cy="100" rx="30" ry="25" fill="#3b82f6" transform="translate(5,0)"/>
+                                    <text x="60" y="170" text-anchor="middle" font-size="14" font-weight="bold">holoenzima</text>
+                                    <text x="60" y="188" text-anchor="middle" font-size="12">(ativa)</text>
+                                </g>
+                                <!-- Sinais -->
+                                <text x="118" y="105" font-size="24">+</text>
+                                <path d="M210 95 L230 95 M210 105 L230 105" stroke="#475569" stroke-width="2"/>
+                                <path d="M220 95 L215 90 M220 95 L215 100" stroke="#475569" stroke-width="2" fill="none"/>
+                                <path d="M220 105 L225 100 M220 105 L225 110" stroke="#475569" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="topic-card" id="topic-sitio-ativo">
+                <div class="summary">O Sítio Ativo</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                        <ul>
+                            <li>As reações enzimáticas ocorrem em um "bolsão" tridimensional específico na estrutura da enzima, chamado de <span class="term" data-description="Uma região específica na superfície da enzima, geralmente uma fenda ou bolso, onde o substrato se liga e a reação catalítica ocorre.">sítio ativo</span>.</li>
+                            <li>O <span class="term" data-description="A molécula sobre a qual a enzima atua, ligando-se ao sítio ativo para ser convertida em produto.">substrato</span> é a molécula que se liga a este sítio.</li>
+                            <li>A superfície do sítio ativo é revestida por <span class="term" data-description="Os aminoácidos específicos dentro do sítio ativo que participam diretamente na ligação do substrato e na catálise da reação.">resíduos de aminoácidos</span> que se ligam ao substrato e catalisam sua conversão em produto.</li>
+                            <li>A formação do <span class="term" data-description="O complexo transitório formado quando a enzima se liga ao seu substrato. É uma etapa fundamental para a catálise.">complexo enzima-substrato (ES)</span> é o primeiro passo e é essencial para a ação da enzima.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mecanismo-classificacao" class="section-container">
+         <div class="section-header-card">
+            <h2 class="section-title">Mecanismo e Classificação</h2>
+            <p class="section-subtitle">Como as enzimas realizam proezas químicas com tanta precisão e como elas são organizadas com base nas reações que catalisam.</p>
+        </div>
+        <div class="topics-grid">
+            <div class="topic-card" id="topic-energia-ativacao">
+                <div class="summary">Diminuindo a Energia de Ativação</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                        <ul>
+                            <li>Toda reação química precisa superar uma barreira de energia, a <span class="term" data-description="A energia mínima necessária para iniciar uma reação química. As enzimas atuam diminuindo essa barreira.">energia de ativação</span> (&Delta;G<sup>&Dagger;</sup>), para ocorrer.</li>
+                            <li>As enzimas fornecem um <span class="term" data-description="Uma sequência alternativa de etapas reacionais com uma barreira de energia mais baixa, permitindo que a reação ocorra muito mais rapidamente.">caminho de reação alternativo</span> com uma energia de ativação significativamente menor.</li>
+                            <li>Elas não alteram o equilíbrio final da reação (a diferença de energia entre reagentes e produtos), apenas a velocidade com que esse equilíbrio é atingido.</li>
+                            <li>Ao reduzir a barreira energética, as enzimas permitem que as reações ocorram em velocidades compatíveis com a vida, em condições amenas de <span class="term" data-description="Uma medida da acidez ou alcalinidade de uma solução. A maioria das enzimas tem uma faixa de pH ótima na qual sua atividade é máxima.">pH</span> e temperatura.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="topic-card" id="topic-estado-transicao">
+                <div class="summary">A Importância do Estado de Transição</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                        <ul>
+                            <li>O <span class="term" data-description="Um estado molecular fugaz e de alta energia que ocorre durante a conversão de substrato em produto. É o pico da barreira de energia da reação.">estado de transição</span> é o ponto de maior energia no caminho da reação.</li>
+                            <li>Uma teoria fundamental postula que as enzimas são mais complementares (se ligam mais fortemente) ao estado de transição da reação do que ao próprio substrato.</li>
+                            <li>Essa ligação preferencial estabiliza o estado de transição, diminuindo efetivamente a energia de ativação.</li>
+                            <li>Se uma enzima se ligasse perfeitamente ao substrato (modelo <span class="term" data-description="Um modelo antigo que propunha que o sítio ativo da enzima e o substrato tinham formas perfeitamente complementares, como uma chave e sua fechadura.">chave-fechadura</span>), ela criaria um "poço" de energia, tornando a reação mais lenta.</li>
+                        </ul>
+                        <div class="image-bubble" data-img-svg="true" data-img-alt="Diagrama do modelo incorreto da catálise" data-img-description="Este diagrama ilustra o modelo incorreto, onde a enzima se encaixa perfeitamente no substrato. Essa ligação forte e estável resulta em poucos produtos, pois a reação se torna mais lenta.">
+                           <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Comic Sans MS', cursive;">
+                                <title>Modelo Incorreto Desenhado</title>
+                                <!-- Enzyme -->
+                                <path d="M50 150 C 50 50, 200 50, 200 150 Z" fill="#3b82f6"/>
+                                <text x="125" y="40" text-anchor="middle" font-size="24">enzima</text>
+                                <!-- Substrate -->
+                                <rect x="60" y="125" width="130" height="30" rx="15" fill="#dc2626"/>
+                                <text x="125" y="185" text-anchor="middle" font-size="24">substrato</text>
+                                <!-- Result -->
+                                <text x="310" y="100" text-anchor="middle" font-size="30">poucos</text>
+                                <text x="310" y="140" text-anchor="middle" font-size="30">produtos</text>
+                            </svg>
+                       </div>
+                       <div class="image-bubble" data-img-svg="true" data-img-alt="Diagrama do modelo correto da catálise" data-img-description="Este diagrama ilustra o modelo correto. 1) A enzima e o substrato não se encaixam perfeitamente. 2) A enzima induz o substrato a uma forma instável (estado de transição) que se encaixa perfeitamente. 3) Essa tensão quebra o substrato, liberando os produtos.">
+                            <svg viewBox="0 0 650 250" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Comic Sans MS', cursive;">
+                                <title>Modelo Correto Desenhado</title>
+                                <!-- Step 1: ES -->
+                                <g id="step1">
+                                    <path d="M50 150 L 100 50 L 150 150 Z" fill="#3b82f6" stroke="#3b82f6" stroke-width="10" stroke-linejoin="round"/>
+                                    <text x="100" y="35" text-anchor="middle" font-size="24">enzima</text>
+                                    <rect x="50" y="150" width="100" height="25" fill="#dc2626" rx="5"/>
+                                    <text x="100" y="205" text-anchor="middle" font-size="24">substrato</text>
+                                </g>
+                                <!-- Arrow 1 -->
+                                <path d="M210 125 L240 125" stroke="#374151" stroke-width="2.5" marker-end="url(#arrowhead-new)"/>
+                                <!-- Step 2: Transition -->
+                                <g id="step2" transform="translate(260, 0)">
+                                    <path d="M50 150 L 100 50 L 150 150 Z" fill="#3b82f6" stroke="#3b82f6" stroke-width="10" stroke-linejoin="round"/>
+                                    <path d="M60 145 C 80 120, 120 120, 140 145" stroke="#dc2626" stroke-width="20" fill="none" stroke-linecap="round"/>
+                                </g>
+                                <!-- Arrow 2 -->
+                                <path d="M420 125 L450 125" stroke="#374151" stroke-width="2.5" marker-end="url(#arrowhead-new)"/>
+                                <!-- Step 3: E + P -->
+                                <g id="step3" transform="translate(470, 0)">
+                                    <path d="M50 150 L 100 50 L 150 150 Z" fill="#3b82f6" stroke="#3b82f6" stroke-width="10" stroke-linejoin="round"/>
+                                    <g transform="translate(0, 5)">
+                                        <path d="M55 150 L 90 150" stroke="#dc2626" stroke-width="20" stroke-linecap="round" transform="rotate(-20 72.5 150)"/>
+                                        <path d="M110 150 L 145 150" stroke="#dc2626" stroke-width="20" stroke-linecap="round" transform="rotate(20 127.5 150)"/>
+                                    </g>
+                                    <text x="100" y="205" text-anchor="middle" font-size="24">produto</text>
+                                </g>
+                                <defs>
+                                    <marker id="arrowhead-new" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                       <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151" />
+                                   </marker>
+                                </defs>
+                            </svg>
+                       </div>
+                    </div>
+                </div>
+            </div>
+             <div class="topic-card" id="topic-classificacao-internacional">
+                <div class="summary">Classificação Internacional das Enzimas</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                        As enzimas são classificadas em 6 grandes classes com base no tipo de reação que catalisam:
+                        <div class="overflow-x-auto rounded-lg border border-purple-200/50 mt-4">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="bg-purple-100/50">
+                                        <th class="p-2 font-semibold text-purple-800">Classe</th>
+                                        <th class="p-2 font-semibold text-purple-800">Nome</th>
+                                        <th class="p-2 font-semibold text-purple-800">Tipo de Reação</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="align-middle divide-y divide-purple-200/50">
+                                    <tr>
+                                        <td class="p-2">1</td>
+                                        <td class="p-2"><span class="term" data-description="Catalisam reações de oxidação-redução, envolvendo a transferência de elétrons.">Oxidorredutases</span></td>
+                                        <td class="p-2">Transferência de elétrons (redox)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">2</td>
+                                        <td class="p-2"><span class="term" data-description="Catalisam a transferência de grupos funcionais (ex: grupo metil, fosfato) de uma molécula para outra.">Transferases</span></td>
+                                        <td class="p-2">Transferência de grupos funcionais</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">3</td>
+                                        <td class="p-2"><span class="term" data-description="Catalisam a quebra de ligações pela adição de água (hidrólise).">Hidrolases</span></td>
+                                        <td class="p-2">Reações de hidrólise</td>
+                                    </tr>
+                                     <tr>
+                                        <td class="p-2">4</td>
+                                        <td class="p-2"><span class="term" data-description="Catalisam a quebra de várias ligações químicas por meios diferentes da hidrólise e oxidação, muitas vezes formando uma dupla ligação.">Liases</span></td>
+                                        <td class="p-2">Clivagem de ligações (C-C, C-O, C-N)</td>
+                                    </tr>
+                                     <tr>
+                                        <td class="p-2">5</td>
+                                        <td class="p-2"><span class="term" data-description="Catalisam o rearranjo de átomos dentro de uma molécula, criando isômeros.">Isomerases</span></td>
+                                        <td class="p-2">Transferência de grupos na mesma molécula</td>
+                                    </tr>
+                                     <tr>
+                                        <td class="p-2">6</td>
+                                        <td class="p-2"><span class="term" data-description="Catalisam a junção de duas moléculas (ligação), acoplada à hidrólise de ATP.">Ligases</span></td>
+                                        <td class="p-2">Formação de ligações com gasto de ATP</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="aplicacoes-regulacao" class="section-container">
+        <div class="section-header-card">
+            <h2 class="section-title">Aplicações e Regulação Enzimática</h2>
+            <p class="section-subtitle">O poder das enzimas vai além da célula, sendo ferramentas essenciais no diagnóstico de doenças e alvos para o desenvolvimento de fármacos.</p>
+        </div>
+        <div class="topics-grid">
+            <div class="topic-card" id="topic-especificidade-enzimatica">
+                <div class="summary">Especificidade Enzimática</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                        A especificidade é uma das características mais notáveis das enzimas e pode ser de dois tipos:
+                        <ul>
+                            <li><b><span class="term" data-description="A enzima atua em apenas um único tipo de substrato, não aceitando variações mesmo que pequenas.">Especificidade Absoluta</span>:</b> A enzima é capaz de catalisar a reação de apenas um substrato específico.</li>
+                            <li><b><span class="term" data-description="A enzima reconhece e atua sobre um grupo de substratos que compartilham uma característica estrutural ou um tipo de ligação química em comum.">Especificidade Relativa (ou de grupo)</span>:</b> A enzima reconhece uma estrutura química comum em diferentes substratos.</li>
+                            <li>Essa especificidade é crucial para evitar reações colaterais e manter a <span class="term" data-description="O conjunto de todas as reações químicas que ocorrem em uma célula ou organismo, mantendo-o organizado e funcional.">ordem metabólica</span> dentro das células.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="topic-card" id="topic-inibicao-enzimatica">
+                <div class="summary">Inibição Enzimática</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                         A atividade enzimática pode ser reduzida ou bloqueada por moléculas chamadas <span class="term" data-description="Moléculas que se ligam a enzimas e diminuem sua atividade catalítica. São fundamentais para a regulação de vias metabólicas e são a base de muitos fármacos.">inibidores</span>.
+                        <ul>
+                            <li><span class="term" data-description="A atividade enzimática pode ser bloqueada por inibidores que se ligam de forma não-covalente. Essa inibição pode ser superada e a enzima pode recuperar sua atividade.">Inibição Reversível</span>: O inibidor se liga de forma não-covalente e pode se dissociar.
+                                <ul class="ml-4 mt-2">
+                                    <li>Um tipo comum é a <span class="term" data-description="O inibidor possui uma estrutura semelhante à do substrato e compete com ele pelo mesmo sítio ativo na enzima.">Inibição Competitiva</span>, onde o inibidor "imita" o substrato e compete pelo sítio ativo.</li>
+                                    <li><b>Exemplo Farmacológico:</b> O <span class="term" data-description="Um fármaco usado para tratar hipertensão arterial, que atua como um inibidor competitivo da Enzima Conversora de Angiotensina (ECA).">Captopril</span> é um inibidor competitivo da ECA.</li>
+                                </ul>
+                            </li>
+                            <li class="mt-2"><span class="term" data-description="A atividade enzimática é permanentemente bloqueada, pois o inibidor forma uma ligação covalente forte com a enzima.">Inibição Irreversível</span>: O inibidor se liga covalentemente à enzima, inativando-a permanentemente.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="topic-card" id="topic-marcadores-diagnosticos">
+                <div class="summary">Enzimas como Marcadores Diagnósticos</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                        <ul>
+                            <li>Muitas enzimas são predominantemente <span class="term" data-description="Localizado ou ocorrendo dentro de uma célula.">intracelulares</span>. Sua presença em altas concentrações no sangue pode indicar dano ou morte celular.</li>
+                            <li>Quando um tecido é lesionado (ex: por um infarto ou lesão muscular), as células danificadas liberam seu conteúdo, incluindo enzimas, na corrente sanguínea.</li>
+                            <li>A medição da atividade de enzimas específicas no <span class="term" data-description="A porção líquida e acelular do sangue, que contém proteínas, eletrólitos, hormônios e produtos de excreção.">plasma sanguíneo</span> é uma ferramenta poderosa para diagnosticar e monitorar doenças.</li>
+                            <li>Enzimas como a <span class="term" data-description="Uma enzima encontrada em quase todos os tecidos vivos. Níveis elevados no sangue podem indicar dano celular, mas a análise de suas isoenzimas é necessária para localizar o tecido afetado (coração, fígado, músculo, etc.).">Lactato Desidrogenase (LDH)</span> e a <span class="term" data-description="Uma enzima encontrada principalmente no coração, cérebro e músculo esquelético. Suas isoenzimas (CK-MB, CK-BB, CK-MM) são cruciais para diagnosticar infarto do miocárdio e lesões musculares.">Creatina Quinase (CK)</span> são frequentemente medidas em exames de sangue para investigar dores no peito ou danos musculares.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="topic-card" id="topic-isoenzimas-ldh-ck">
+                <div class="summary">Isoenzimas: LDH e CK</div>
+                <div class="topic-content-wrapper">
+                    <div class="topic-content">
+                        <ul>
+                            <li><span class="term" data-description="Diferentes formas de uma mesma enzima que catalisam a mesma reação, mas possuem estruturas de aminoácidos ligeiramente diferentes. Elas geralmente são encontradas em tecidos distintos ou em diferentes estágios de desenvolvimento.">Isoenzimas</span> são diferentes formas da mesma enzima, que catalisam a mesma reação, mas são específicas de tecidos diferentes.</li>
+                            <li>A análise de isoenzimas torna o diagnóstico muito mais preciso.</li>
+                            <li><span class="term" data-description="A Lactato Desidrogenase (LDH) possui 5 isoenzimas. Por exemplo, LDH-1 (H4) é abundante no coração, enquanto LDH-5 (M4) é encontrada no fígado e músculo esquelético.">LDH (Lactato Desidrogenase)</span>: Possui 5 isoenzimas, permitindo identificar se a lesão é cardíaca (LDH-1) ou hepática/muscular (LDH-5).</li>
+                            <li><span class="term" data-description="A Creatina Quinase (CK) possui 3 isoenzimas. CK-MM é predominante no músculo esquelético, CK-MB no músculo cardíaco e CK-BB no cérebro.">CK (Creatina Quinase)</span>: Possui 3 isoenzimas, sendo a CK-MB um marcador específico para o coração, CK-MM para músculos e CK-BB para o cérebro.</li>
+                             <li>Um aumento de CK-MB e LDH-1 no sangue é um forte indicador de <span class="term" data-description="Também conhecido como ataque cardíaco, é a morte de células do músculo do coração (miocárdio) por falta de suprimento de sangue oxigenado.">infarto do miocárdio</span>, enquanto um aumento de CK-MM e LDH-5 sugere uma lesão muscular.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz-section" class="section-container">
+        <div class="section-header-card">
+            <h2 class="section-title">Teste seu Conhecimento</h2>
+            <p class="section-subtitle">Vamos ver o que você aprendeu! Responda às perguntas a seguir para testar sua compreensão sobre o fascinante mundo das enzimas.</p>
+        </div>
+
+        <div id="quiz-area" class="w-full max-w-3xl flex flex-col items-center">
+            
+            <div id="progress-bar-container">
+                <div id="progress-bar-fill" style="width: 0%;">0%</div>
+            </div>
+            <div id="progress-label">Progresso: 0 de 60 questões dominadas</div>
+
+            <div id="quiz-container" class="quiz-container hidden">
+                <div id="timer-display">30</div>
+                <div id="question-counter-display"></div>
+                <h3 id="quiz-question"></h3>
+                <ul id="quiz-options"></ul>
+            </div>
+
+            <div id="quiz-results" class="quiz-container hidden">
+                <h3>Quiz Finalizado!</h3>
+                <div id="quiz-percentage">100%</div>
+                <div class="results-stats">
+                    <span id="stat-correct-count" class="stat-correct"></span>
+                    <span id="stat-incorrect-count" class="stat-incorrect"></span>
+                </div>
+                <h4 class="text-lg font-semibold mt-6 mb-2 text-slate-700">Tópicos para revisar:</h4>
+                <ul id="missed-topics-list"></ul>
+                 <button id="restart-quiz-btn">Novo Quiz</button>
+            </div>
+
+            <div id="start-area" class="flex flex-col items-center">
+                 <button id="quiz-start-btn">Começar Quiz</button>
+                 <button id="reset-progress-btn">Zerar Progresso</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer-signature">
+        <p>Conteúdo adaptado por IA. Design original por Rafael Chaves Sebe.</p>
+    </footer>
+
+    <div id="modal-overlay" class="fixed inset-0">
+        <div id="modal-content" class="relative">
+             <button id="modal-close-btn" class="absolute top-4 right-4 z-20">&times;</button>
+            <div id="modal-header" class="relative hidden">
+                <h3 id="modal-title"></h3>
+            </div>
+            <div id="modal-image-container" class="hidden">
+                </div>
+            <p id="modal-description"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Observer for section background changes
+            const bgObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const glowId = `bg-${entry.target.id}`;
+                    const glowEl = document.getElementById(glowId);
+                    if (glowEl) {
+                        if (entry.isIntersecting) {
+                            glowEl.style.opacity = '0.25';
+                        } else {
+                            glowEl.style.opacity = '0';
+                        }
+                    }
+                });
+            }, { threshold: 0.4 }); 
+
+            document.querySelectorAll('#fundamentos, #mecanismo-classificacao, #aplicacoes-regulacao').forEach(section => {
+                bgObserver.observe(section);
+            });
+
+            // Observer for card animations
+            const cardObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    } else if (entry.boundingClientRect.top > 0) {
+                        entry.target.classList.remove('visible');
+                    }
+                });
+            }, {
+                threshold: 0.01
+            });
+            document.querySelectorAll('.topic-card, .section-header-card').forEach(card => {
+                cardObserver.observe(card);
+            });
+
+            // Modal logic
+            const modalOverlay = document.getElementById('modal-overlay');
+            const modalContent = document.getElementById('modal-content');
+            const modalHeader = document.getElementById('modal-header');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDescription = document.getElementById('modal-description');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalImageContainer = document.getElementById('modal-image-container');
+
+            function openModal() {
+                modalOverlay.classList.add('visible');
+                document.body.style.overflow = 'hidden';
+            }
+
+            const closeModal = () => {
+                modalOverlay.classList.remove('visible');
+                setTimeout(() => {
+                    if (!modalOverlay.classList.contains('visible')) {
+                         document.body.style.overflow = '';
+                         modalImageContainer.innerHTML = '';
+                    }
+                }, 400); 
+            };
+
+            // Event Listeners for Terms
+            document.querySelectorAll('.term').forEach(term => {
+                term.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const title = term.textContent;
+                    const description = term.getAttribute('data-description');
+                    const parentSection = term.closest('section');
+                    let theme = 'fundamentos'; 
+                    if (parentSection && parentSection.id) {
+                       if (parentSection.id === 'mecanismo-classificacao') theme = 'mecanismo-classificacao';
+                       else if (parentSection.id === 'aplicacoes-regulacao') theme = 'aplicacoes-regulacao';
+                    }
+                    
+                    modalContent.classList.remove('image-modal');
+                    modalHeader.classList.remove('hidden');
+                    modalImageContainer.classList.add('hidden');
+                    
+                    modalTitle.textContent = title;
+                    modalDescription.textContent = description;
+                    
+                    modalContent.className = 'relative'; 
+                    modalHeader.className = '';
+                    modalContent.classList.add(`theme-${theme}`);
+                    modalHeader.classList.add(`theme-${theme}`);
+                    
+                    openModal();
+                });
+            });
+
+             // Event Listeners for Images/SVGs
+            document.querySelectorAll('.image-bubble').forEach(bubble => {
+                bubble.addEventListener('click', () => {
+                    const isSvg = bubble.dataset.imgSvg === 'true';
+                    const description = bubble.dataset.imgDescription;
+                    const parentSection = bubble.closest('section');
+                     let theme = 'fundamentos'; 
+                    if (parentSection && parentSection.id) {
+                       if (parentSection.id === 'mecanismo-classificacao') theme = 'mecanismo-classificacao';
+                       else if (parentSection.id === 'aplicacoes-regulacao') theme = 'aplicacoes-regulacao';
+                    }
+
+                    modalContent.classList.add('image-modal');
+                    modalHeader.classList.add('hidden');
+                    modalImageContainer.classList.remove('hidden');
+                    
+                    if (isSvg) {
+                       const svgElement = bubble.querySelector('svg');
+                       modalImageContainer.innerHTML = svgElement.outerHTML;
+                    } 
+                    
+                    modalDescription.textContent = description;
+
+                    modalContent.className = 'relative image-modal'; 
+                    modalContent.classList.add(`theme-${theme}`);
+
+                    openModal();
+                });
+            });
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', (event) => {
+                if (event.target === modalOverlay) closeModal();
+            });
+            
+            // Accordion logic
+            document.querySelectorAll('.topic-card .summary').forEach(summary => {
+                summary.addEventListener('click', (e) => {
+                    const card = e.currentTarget.parentElement;
+                    toggleAccordion(card);
+                });
+            });
+
+            function toggleAccordion(cardToToggle) {
+                const contentWrapper = cardToToggle.querySelector('.topic-content-wrapper');
+                const isOpen = cardToToggle.classList.contains('is-open');
+
+                const parentGrid = cardToToggle.closest('.topics-grid');
+                parentGrid.querySelectorAll('.topic-card.is-open').forEach(openCard => {
+                    if (openCard !== cardToToggle) {
+                        const otherContentWrapper = openCard.querySelector('.topic-content-wrapper');
+                        otherContentWrapper.style.maxHeight = '0px';
+                        openCard.classList.remove('is-open');
+                    }
+                });
+
+                if (isOpen) {
+                    contentWrapper.style.maxHeight = '0px';
+                    cardToToggle.classList.remove('is-open');
+                } else {
+                    const content = cardToToggle.querySelector('.topic-content');
+                    contentWrapper.style.maxHeight = content.scrollHeight + 'px';
+                    cardToToggle.classList.add('is-open');
+                }
+            }
+            
+            // ===================================
+            // == QUIZ LOGIC (ENZYMES)
+            // ===================================
+
+            const questionBank = [
+                // --- FÁCIL: 20 Questões ---
+                { id: 1, difficulty: 'Fácil', question: "Qual é a principal função de uma enzima em uma reação biológica?", topic: "Conceito e Função", options: ["Ser consumida na reação", "Aumentar a energia de ativação", "Aumentar a velocidade da reação", "Mudar o equilíbrio da reação"], correctAnswer: 2 },
+                { id: 2, difficulty: 'Fácil', question: "A parte puramente proteica de uma enzima é chamada de:", topic: "Estrutura e Componentes", options: ["Holoenzima", "Coenzima", "Apoenzima", "Cofator"], correctAnswer: 2 },
+                { id: 3, difficulty: 'Fácil', question: "Um íon inorgânico como o Mg²⁺ que é necessário para a atividade enzimática é um:", topic: "Estrutura e Componentes", options: ["Cofator", "Substrato", "Produto", "Coenzima"], correctAnswer: 0 },
+                { id: 4, difficulty: 'Fácil', question: "Como é chamado o local específico na enzima onde o substrato se liga?", topic: "O Sítio Ativo", options: ["Sítio alostérico", "Sítio ativo", "Centro catalítico", "Bolsão de ligação"], correctAnswer: 1 },
+                { id: 5, difficulty: 'Fácil', question: "O complexo enzima-substrato (ES) é formado quando:", topic: "O Sítio Ativo", options: ["O produto se desliga da enzima", "A enzima se liga ao substrato", "Dois produtos se combinam", "A enzima muda de forma"], correctAnswer: 1 },
+                { id: 6, difficulty: 'Fácil', question: "As enzimas aumentam a velocidade da reação ao:", topic: "Diminuindo a Energia de Ativação", options: ["Aumentar a temperatura local", "Diminuir a energia livre dos produtos", "Diminuir a energia de ativação", "Aumentar a energia dos substratos"], correctAnswer: 2 },
+                { id: 7, difficulty: 'Fácil', question: "A qual das 6 classes principais pertence uma enzima que quebra ligações com a adição de água (hidrólise)?", topic: "Classificação Internacional das Enzimas", options: ["Oxidorredutase", "Transferase", "Hidrolase", "Ligase"], correctAnswer: 2 },
+                { id: 8, difficulty: 'Fácil', question: "Uma enzima que catalisa a junção de duas moléculas com gasto de ATP é uma:", topic: "Classificação Internacional das Enzimas", options: ["Isomerase", "Liase", "Hidrolase", "Ligase"], correctAnswer: 3 },
+                { id: 9, difficulty: 'Fácil', question: "O que é um substrato?", topic: "O Sítio Ativo", options: ["A enzima após a reação", "A molécula que inibe a enzima", "A molécula que é modificada pela enzima", "O produto final da reação"], correctAnswer: 2 },
+                { id: 10, difficulty: 'Fácil', question: "A combinação da apoenzima com seus cofatores e/ou coenzimas forma a:", topic: "Estrutura e Componentes", options: ["Enzima inativa", "Holoenzima", "Isoenzima", "Subunidade"], correctAnswer: 1 },
+                { id: 11, difficulty: 'Fácil', question: "O que significa dizer que uma enzima tem 'alta especificidade'?", topic: "Conceito e Função", options: ["Ela funciona em qualquer pH", "Ela atua sobre muitos substratos diferentes", "Ela atua apenas sobre um substrato específico ou um grupo restrito", "Ela é muito grande"], correctAnswer: 2 },
+                { id: 12, difficulty: 'Fácil', question: "Na equação E + S ⇌ ES → E + P, o que 'P' representa?", topic: "Conceito e Função", options: ["Proteína", "Potencial", "Produto", "pH"], correctAnswer: 2 },
+                { id: 13, difficulty: 'Fácil', question: "Uma molécula orgânica (muitas vezes derivada de uma vitamina) que auxilia na função enzimática é uma:", topic: "Estrutura e Componentes", options: ["Coenzima", "Apoenzima", "Holoenzima", "Cofator"], correctAnswer: 0 },
+                { id: 14, difficulty: 'Fácil', question: "Uma enzima que transfere um grupo fosfato de uma molécula para outra é uma:", topic: "Classificação Internacional das Enzimas", options: ["Hidrolase", "Isomerase", "Transferase", "Oxidorredutase"], correctAnswer: 2 },
+                { id: 15, difficulty: 'Fácil', question: "O que acontece com a enzima ao final de uma reação catalítica?", topic: "Conceito e Função", options: ["É destruída", "É convertida em produto", "É liberada, inalterada, e pode ser reutilizada", "É unida ao produto"], correctAnswer: 2 },
+                { id: 16, difficulty: 'Fácil', question: "Uma molécula que se liga à enzima e diminui sua atividade é chamada de:", topic: "Inibição Enzimática", options: ["Substrato", "Ativador", "Inibidor", "Cofator"], correctAnswer: 2 },
+                { id: 17, difficulty: 'Fácil', question: "Por que a medição de enzimas no sangue é útil para diagnósticos?", topic: "Enzimas como Marcadores Diagnósticos", options: ["Porque as enzimas sanguíneas estão sempre estáveis", "Porque a liberação de enzimas intracelulares no sangue pode indicar lesão tecidual", "Porque todas as doenças aumentam todas as enzimas", "Porque as enzimas mudam de cor na presença de doenças"], correctAnswer: 1 },
+                { id: 18, difficulty: 'Fácil', question: "Uma enzima que catalisa a interconversão de isômeros (ex: Glicose-6-fosfato em Frutose-6-fosfato) é uma:", topic: "Classificação Internacional das Enzimas", options: ["Isomerase", "Liase", "Ligase", "Hidrolase"], correctAnswer: 0 },
+                { id: 19, difficulty: 'Fácil', question: "O que são isoenzimas?", topic: "Isoenzimas: LDH e CK", options: ["Enzimas que funcionam apenas em pHs extremos", "Enzimas idênticas de espécies diferentes", "Diferentes formas de uma enzima que catalisam a mesma reação", "Enzimas que não precisam de cofatores"], correctAnswer: 2 },
+                { id: 20, difficulty: 'Fácil', question: "Na inibição competitiva, o inibidor se liga a qual parte da enzima?", topic: "Inibição Enzimática", options: ["A um local distante do sítio ativo", "Ao substrato", "Ao sítio ativo, competindo com o substrato", "Ao produto"], correctAnswer: 2 },
+                
+                // --- MÉDIA: 20 Questões ---
+                { id: 21, difficulty: 'Média', question: "Por que é mais vantajoso para uma enzima ser complementar ao estado de transição do que ao substrato?", topic: "A Importância do Estado de Transição", options: ["Para aumentar a estabilidade do substrato", "Para estabilizar o estado de transição, diminuindo a energia de ativação", "Para garantir que o substrato nunca se ligue", "Para aumentar a energia de ativação e controlar a reação"], correctAnswer: 1 },
+                { id: 22, difficulty: 'Média', question: "A presença elevada da isoenzima CK-MB no sangue de um paciente é um forte indicador de qual condição?", topic: "Isoenzimas: LDH e CK", options: ["Lesão muscular esquelética", "Dano cerebral", "Infarto do miocárdio (lesão cardíaca)", "Doença hepática"], correctAnswer: 2 },
+                { id: 23, difficulty: 'Média', question: "Se uma enzima tem 'especificidade relativa', o que isso significa?", topic: "Especificidade Enzimática", options: ["Ela catalisa apenas uma única reação no universo", "Ela reconhece uma característica química comum em vários substratos", "Ela funciona em uma faixa relativa de temperaturas", "Sua atividade é baixa"], correctAnswer: 1 },
+                { id: 24, difficulty: 'Média', question: "O Captopril é um fármaco que se assemelha ao substrato da enzima ECA e compete com ele pelo sítio ativo. Que tipo de inibição ele exerce?", topic: "Inibição Enzimática", options: ["Inibição Incompetitiva", "Inibição Competitiva", "Inibição Não-competitiva", "Inibição Irreversível"], correctAnswer: 1 },
+                { id: 25, difficulty: 'Média', question: "Um paciente sofre um trauma muscular grave após um acidente. Qual isoenzima da Creatina Quinase (CK) você esperaria encontrar em níveis elevados em seu sangue?", topic: "Isoenzimas: LDH e CK", options: ["CK-BB", "CK-MB", "CK-MM", "Todas em igual proporção"], correctAnswer: 2 },
+                { id: 26, difficulty: 'Média', question: "As enzimas afetam o $\Delta G$ (variação de energia livre) total de uma reação?", topic: "Diminuindo a Energia de Ativação", options: ["Sim, elas tornam a reação mais exergônica", "Sim, elas tornam a reação mais endergônica", "Não, elas não alteram o $\Delta G$ total, apenas a velocidade", "Depende da classe da enzima"], correctAnswer: 2 },
+                { id: 27, difficulty: 'Média', question: "Uma enzima Lactato Desidrogenase pertence a qual classe principal de enzimas, por catalisar a interconversão de lactato e piruvato (uma reação redox)?", topic: "Classificação Internacional das Enzimas", options: ["Hidrolase", "Transferase", "Oxidorredutase", "Isomerase"], correctAnswer: 2 },
+                { id: 28, difficulty: 'Média', question: "Qual a diferença fundamental entre um cofator e uma coenzima?", topic: "Estrutura e Componentes", options: ["Não há diferença, são sinônimos", "Cofator é orgânico e coenzima é inorgânica", "Cofator é um íon inorgânico, enquanto coenzima é uma molécula orgânica", "Cofator se liga permanentemente, coenzima se liga transitoriamente"], correctAnswer: 2 },
+                { id: 29, difficulty: 'Média', question: "Por que o aumento de enzimas intracelulares no plasma é um sinal de alerta clínico?", topic: "Enzimas como Marcadores Diagnósticos", options: ["Significa que o corpo está produzindo enzimas em excesso", "Indica que houve lise (rompimento) celular, liberando o conteúdo interno das células", "Mostra que o sistema de transporte de enzimas está falhando", "É um evento normal e não preocupante"], correctAnswer: 1 },
+                { id: 30, difficulty: 'Média', question: "Se uma enzima tem 'especificidade absoluta', ela seria capaz de catalisar a reação de uma molécula que é um isômero óptico (imagem especular) de seu substrato?", topic: "Especificidade Enzimática", options: ["Sim, pois são quimicamente idênticos", "Sim, mas com menor velocidade", "Não, devido à rigorosa complementaridade tridimensional do sítio ativo", "Apenas se a temperatura for alta"], correctAnswer: 2 },
+                { id: 31, difficulty: 'Média', question: "O estado de transição de uma reação é caracterizado por ser:", topic: "A Importância do Estado de Transição", options: ["De baixa energia e muito estável", "O mesmo que o complexo ES", "De alta energia e muito instável (fugaz)", "O produto final da reação"], correctAnswer: 2 },
+                { id: 32, difficulty: 'Média', question: "Uma Liase e uma Hidrolase podem ambas quebrar ligações C-C. Qual a diferença crucial em seus mecanismos?", topic: "Classificação Internacional das Enzimas", options: ["A Liase usa ATP, a Hidrolase não", "A Hidrolase usa uma molécula de água para a quebra, a Liase não", "A Liase só atua em proteínas, a Hidrolase em açúcares", "Não há diferença no mecanismo"], correctAnswer: 1 },
+                { id: 33, difficulty: 'Média', question: "No gráfico de energia de uma reação, a energia de ativação ($\Delta G^{\ddagger}$) é a diferença de energia entre:", topic: "Diminuindo a Energia de Ativação", options: ["O substrato e o produto final", "O substrato e o estado de transição", "O produto e o estado de transição", "O complexo ES e o complexo EP"], correctAnswer: 1 },
+                { id: 34, difficulty: 'Média', question: "Por que analisar o padrão de isoenzimas da LDH é mais informativo do que apenas medir a LDH total?", topic: "Isoenzimas: LDH e CK", options: ["Porque a LDH total não pode ser medida", "Porque diferentes isoenzimas predominam em diferentes tecidos, ajudando a localizar a lesão", "Porque as isoenzimas são mais fáceis de quantificar", "Porque a LDH total não se altera em caso de doença"], correctAnswer: 1 },
+                { id: 35, difficulty: 'Média', question: "Se um inibidor se liga a um sítio na enzima diferente do sítio ativo e causa uma mudança conformacional que inativa a enzima, que tipo de inibição é essa?", topic: "Inibição Enzimática", options: ["Competitiva", "Não-competitiva (ou alostérica)", "De substrato", "De produto"], correctAnswer: 1 },
+                { id: 36, difficulty: 'Média', question: "Qual o destino do complexo Enzima-Substrato (ES) em uma reação catalítica típica?", topic: "Conceito e Função", options: ["Ele se torna permanentemente estável", "Ele é convertido no complexo Enzima-Produto (EP) e depois libera o produto", "Ele se dissocia de volta em E + S", "Ele é excretado da célula"], correctAnswer: 1 },
+                { id: 37, difficulty: 'Média', question: "O que é um grupo prostético?", topic: "Estrutura e Componentes", options: ["Qualquer substrato que se liga à enzima", "Um tipo especial de produto", "Um cofator ou coenzima que está firmemente ligado (covalentemente) à apoenzima", "Uma enzima que atua sobre proteínas"], correctAnswer: 2 },
+                { id: 38, difficulty: 'Média', question: "Um paciente apresenta níveis elevados de LDH-5 (M4). Qual órgão é o principal suspeito de ter uma lesão?", topic: "Isoenzimas: LDH e CK", options: ["Cérebro", "Coração", "Fígado ou Músculo Esquelético", "Rim"], correctAnswer: 2 },
+                { id: 39, difficulty: 'Média', question: "Uma reação A -> B tem uma $\Delta G$ total de -20 kJ/mol. Uma enzima que catalisa essa reação irá:", topic: "Diminuindo a Energia de Ativação", options: ["Mudar o $\Delta G$ para -30 kJ/mol", "Mudar o $\Delta G$ para -10 kJ/mol", "Não alterar o $\Delta G$ de -20 kJ/mol", "Mudar o $\Delta G$ para +20 kJ/mol"], correctAnswer: 2 },
+                { id: 40, difficulty: 'Média', question: "A inibição por feedback, onde o produto final de uma via metabólica inibe uma das primeiras enzimas da via, é um exemplo de:", topic: "Inibição Enzimática", options: ["Inibição competitiva", "Regulação alostérica (não-competitiva)", "Inibição irreversível", "Ativação enzimática"], correctAnswer: 1 },
+
+                // --- DIFÍCIL: 20 Questões ---
+                { id: 41, difficulty: 'Difícil', question: "Se uma mutação em um gene de uma enzima altera um aminoácido no sítio ativo, qual seria a consequência mais provável?", topic: "O Sítio Ativo", options: ["A enzima se tornaria maior", "A afinidade da enzima pelo substrato ou a capacidade catalítica seria drasticamente reduzida", "A enzima passaria a funcionar melhor em temperaturas mais altas", "Não haveria nenhuma consequência"], correctAnswer: 1 },
+                { id: 42, difficulty: 'Difícil', question: "Um pesquisador desenha uma molécula que é um análogo estável do estado de transição de uma reação. Essa molécula provavelmente atuará como um:", topic: "A Importância do Estado de Transição", options: ["Substrato de baixa afinidade", "Potente ativador alostérico", "Potente inibidor competitivo", "Cofator não específico"], correctAnswer: 2 },
+                { id: 43, difficulty: 'Difícil', question: "Um paciente chega à emergência com dor no peito. O exame de sangue mostra CK total elevada. A eletroforese de isoenzimas revela um aumento de CK-MM e LDH-5, mas CK-MB e LDH-1 estão normais. Qual o diagnóstico mais provável?", topic: "Isoenzimas: LDH e CK", options: ["Infarto agudo do miocárdio", "Acidente vascular cerebral (AVC)", "Lesão muscular esquelética grave (ex: rabdomiólise)", "Pancreatite aguda"], correctAnswer: 2 },
+                { id: 44, difficulty: 'Difícil', question: "Por que uma enzima não pode simplesmente 'forçar' uma reação termodinamicamente desfavorável (com $\Delta G$ positivo) a ocorrer?", topic: "Diminuindo a Energia de Ativação", options: ["Porque as enzimas só funcionam em reações com $\Delta G$ negativo", "As enzimas podem forçar qualquer reação a ocorrer", "As enzimas não podem alterar a termodinâmica fundamental (o equilíbrio), apenas a cinética (a velocidade para atingir o equilíbrio)", "Porque o sítio ativo repele substratos de reações desfavoráveis"], correctAnswer: 2 },
+                { id: 45, difficulty: 'Difícil', question: "A inibição competitiva pode ser superada pelo aumento da concentração do substrato. Por quê?", topic: "Inibição Enzimática", options: ["O substrato destrói o inibidor", "Em altas concentrações, o substrato 'ganha' a competição pelo sítio ativo por uma questão de probabilidade", "O excesso de substrato causa uma mudança alostérica que expele o inibidor", "A inibição competitiva não pode ser superada"], correctAnswer: 1 },
+                { id: 46, difficulty: 'Difícil', question: "A enzima Piruvato Carboxilase (classe 6, Ligase) une piruvato e CO₂ para formar oxaloacetato, usando a energia da hidrólise de ATP. Qual parte desta descrição a classifica como uma Ligase?", topic: "Classificação Internacional das Enzimas", options: ["A união de duas moléculas (piruvato + CO₂)", "O fato de usar piruvato como substrato", "A formação de oxaloacetato", "O uso de energia do ATP para formar a nova ligação"], correctAnswer: 3 },
+                { id: 47, difficulty: 'Difícil', question: "Muitos venenos, como o cianeto (que se liga ao ferro da citocromo oxidase) ou organofosforados (que se ligam à acetilcolinesterase), agem como:", topic: "Inibição Enzimática", options: ["Inibidores competitivos reversíveis", "Inibidores irreversíveis", "Ativadores enzimáticos", "Coenzimas"], correctAnswer: 1 },
+                { id: 48, difficulty: 'Difícil', question: "Um paciente com doença hepática crônica pode apresentar um perfil de isoenzimas da LDH com predominância de qual tipo no plasma?", topic: "Isoenzimas: LDH e CK", options: ["Aumento de LDH-1 (H4)", "Aumento de LDH-2 (H3M)", "Aumento de LDH-5 (M4)", "Diminuição de todas as LDHs"], correctAnswer: 2 },
+                { id: 49, difficulty: 'Difícil', question: "Qual é a base da técnica ELISA (Ensaio de Imunoabsorção Enzimática) para detectar anticorpos?", topic: "Enzimas como Marcadores Diagnósticos", options: ["Uma enzima no sangue do paciente reage diretamente com o antígeno", "Usa-se um anticorpo ligado a uma enzima; a enzima converte um substrato incolor em um produto colorido, cuja cor é proporcional à quantidade de anticorpo", "A técnica mede a energia de ativação da reação antígeno-anticorpo", "Mede-se a quantidade de ATP consumida pela enzima"], correctAnswer: 1 },
+                { id: 50, difficulty: 'Difícil', question: "A quimotripsina, uma Hidrolase, quebra ligações peptídicas após aminoácidos aromáticos. Isso é um exemplo de especificidade:", topic: "Especificidade Enzimática", options: ["Absoluta", "Relativa (de grupo)", "Estereoespecificidade", "Inexistente"], correctAnswer: 1 },
+                { id: 51, difficulty: 'Difícil', question: "No gráfico de cinética enzimática (velocidade vs. [Substrato]), como a presença de um inibidor competitivo afeta a Vmax (velocidade máxima) e o Km (afinidade)?", topic: "Inibição Enzimática", options: ["Diminui a Vmax, não altera o Km", "Não altera a Vmax, aumenta o Km (menor afinidade aparente)", "Aumenta a Vmax, diminui o Km", "Diminui a Vmax e aumenta o Km"], correctAnswer: 1 },
+                { id: 52, difficulty: 'Difícil', question: "Por que a análise combinada de CK e LDH é mais robusta para diagnosticar um infarto do que a análise de apenas uma delas?", topic: "Isoenzimas: LDH e CK", options: ["Porque as duas enzimas fazem a mesma reação", "Porque a CK sobe e a LDH desce no infarto", "Porque elas têm 'janelas de tempo' diferentes; a CK sobe e desce mais rápido, enquanto a LDH permanece elevada por mais tempo, aumentando a chance de detecção", "Porque a análise de uma anula o resultado da outra"], correctAnswer: 2 },
+                { id: 53, difficulty: 'Difícil', question: "Se uma enzima necessita de Vitamina B6 (piridoxina) para funcionar, a forma ativa da vitamina (piridoxal fosfato) está atuando como uma:", topic: "Estrutura e Componentes", options: ["Apoenzima", "Coenzima", "Inibidor", "Holoenzima"], correctAnswer: 1 },
+                { id: 54, difficulty: 'Difícil', question: "A catálise covalente é um mecanismo onde a enzima forma uma ligação covalente transitória com o substrato. Isso é parte do processo de:", topic: "O Sítio Ativo", options: ["Inibição irreversível", "Desnaturação da enzima", "Estabilização do estado de transição e fornecimento de um novo caminho reacional", "Formação da holoenzima"], correctAnswer: 2 },
+                { id: 55, difficulty: 'Difícil', question: "Uma enzima mutante se liga ao substrato com a mesma afinidade que a enzima normal, mas a Vmax é 100 vezes menor. Onde a mutação provavelmente ocorreu?", topic: "O Sítio Ativo", options: ["Em um resíduo da superfície, longe do sítio ativo", "Em um resíduo importante para a ligação do substrato, mas não para a catálise", "Em um resíduo catalítico crucial dentro do sítio ativo", "Em um resíduo que estabiliza a estrutura quaternária"], correctAnswer: 2 },
+                { id: 56, difficulty: 'Difícil', question: "A pepsina (uma Hidrolase) funciona no pH ácido do estômago. Se colocada em pH 7.4 (sangue), sua atividade cessa. Isso ocorre porque:", topic: "Conceito e Função", options: ["O substrato não existe em pH 7.4", "A enzima se torna um inibidor competitivo", "O pH neutro altera o estado de protonação dos resíduos do sítio ativo, destruindo sua capacidade catalítica", "A enzima é classificada como uma Ligase em pH neutro"], correctAnswer: 2 },
+                { id: 57, difficulty: 'Difícil', question: "Uma reação tem uma energia de ativação de 100 kJ/mol. Uma enzima reduz essa barreira para 40 kJ/mol. A enzima acelera mais a reação direta (S->P) ou a inversa (P->S)?", topic: "Diminuindo a Energia de Ativação", options: ["Apenas a reação direta", "Apenas a reação inversa", "Ambas as reações, direta e inversa, são aceleradas na mesma proporção", "Nenhuma das reações é acelerada"], correctAnswer: 2 },
+                { id: 58, difficulty: 'Difícil', question: "No estado estacionário da cinética enzimática, a concentração do complexo [ES] é:", topic: "O Sítio Ativo", options: ["Zero", "Aumentando rapidamente", "Diminuindo rapidamente", "Relativamente constante"], correctAnswer: 3 },
+                { id: 59, difficulty: 'Difícil', question: "Qual é a principal falha do modelo 'chave-fechadura' de Emil Fischer para a interação enzima-substrato?", topic: "A Importância do Estado de Transição", options: ["Ele não explica a especificidade", "Ele pressupõe uma enzima rígida, ignorando o conceito de 'ajuste induzido' e a importância da flexibilidade para a catálise", "Ele só se aplica a enzimas da classe das Hidrolases", "Ele foi provado completamente correto e não tem falhas"], correctAnswer: 1 },
+                { id: 60, difficulty: 'Difícil', question: "A enzima Triose Fosfato Isomerase (classe 5) é considerada cataliticamente 'perfeita', o que significa que:", topic: "Classificação Internacional das Enzimas", options: ["Ela nunca comete erros", "A velocidade de sua reação é limitada apenas pela velocidade com que o substrato pode se difundir para encontrar o sítio ativo", "Ela não precisa de cofatores", "Ela funciona em qualquer temperatura"], correctAnswer: 1 }
+            ];
+
+            const startBtn = document.getElementById('quiz-start-btn');
+            const restartBtn = document.getElementById('restart-quiz-btn');
+            const resetBtn = document.getElementById('reset-progress-btn'); 
+            const startArea = document.getElementById('start-area');
+            const quizContainer = document.getElementById('quiz-container');
+            const resultsContainer = document.getElementById('quiz-results');
+            const questionEl = document.getElementById('quiz-question');
+            const optionsEl = document.getElementById('quiz-options');
+            const questionCounterDisplay = document.getElementById('question-counter-display');
+            const progressBarFill = document.getElementById('progress-bar-fill');
+            const progressLabel = document.getElementById('progress-label');
+            const timerDisplay = document.getElementById('timer-display');
+            
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let missedTopics = [];
+            let activeQuiz = [];
+            let correctlyAnsweredIds = [];
+
+            let questionTimer;
+            let countdownInterval;
+            const TIMER_DURATION = 30; 
+
+            function loadProgress() {
+                const savedProgress = localStorage.getItem('enzymequiz_correctlyAnsweredIds');
+                correctlyAnsweredIds = savedProgress ? JSON.parse(savedProgress) : [];
+                updateProgressBar();
+                checkCompletion();
+            }
+
+            function saveProgress() {
+                localStorage.setItem('enzymequiz_correctlyAnsweredIds', JSON.stringify(correctlyAnsweredIds));
+            }
+
+            function updateProgressBar() {
+                const totalQuestions = questionBank.length;
+                const answeredCount = correctlyAnsweredIds.length;
+                const percentage = totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
+                
+                progressBarFill.style.width = `${percentage}%`;
+                progressBarFill.textContent = `${percentage}%`;
+                progressLabel.textContent = `Progresso: ${answeredCount} de ${totalQuestions} questões dominadas`;
+            }
+
+            function checkCompletion() {
+                const availableQuestions = questionBank.filter(q => !correctlyAnsweredIds.includes(q.id));
+                if (availableQuestions.length === 0) {
+                    startBtn.disabled = true;
+                    startBtn.textContent = "Parabéns, você dominou tudo!";
+                } else {
+                    startBtn.disabled = false;
+                    startBtn.textContent = "Começar Quiz";
+                }
+            }
+            
+            function startQuiz() {
+                const availableQuestions = questionBank.filter(q => !correctlyAnsweredIds.includes(q.id));
+                
+                if (availableQuestions.length === 0) {
+                     checkCompletion();
+                     return;
+                }
+
+                activeQuiz = [...availableQuestions].sort(() => 0.5 - Math.random()).slice(0, 15);
+                
+                currentQuestionIndex = 0;
+                score = 0;
+                missedTopics = [];
+                
+                startArea.classList.add('hidden');
+                resultsContainer.classList.add('hidden');
+                quizContainer.classList.remove('hidden');
+                showQuestion();
+            }
+
+            function startTimer() {
+                clearTimeout(questionTimer);
+                clearInterval(countdownInterval);
+
+                let timeLeft = TIMER_DURATION;
+                timerDisplay.textContent = timeLeft;
+                timerDisplay.className = 'absolute top-10 left-10 w-11 h-11 rounded-full bg-white/40 border-2 border-slate-600 flex items-center justify-center text-base font-bold text-slate-800 transition-all duration-300 ease-in-out';
+                
+                countdownInterval = setInterval(() => {
+                    timeLeft--;
+                    timerDisplay.textContent = timeLeft;
+                    if (timeLeft <= 10 && timeLeft > 5) {
+                        timerDisplay.classList.add('warning');
+                    } else if (timeLeft <= 5) {
+                        timerDisplay.classList.add('danger');
+                    }
+                }, 1000);
+
+                questionTimer = setTimeout(() => {
+                    clearInterval(countdownInterval);
+                    handleTimeUp();
+                }, TIMER_DURATION * 1000);
+            }
+
+            function handleTimeUp() {
+                 selectAnswer(null);
+            }
+
+            function showQuestion() {
+                resetState();
+                if (currentQuestionIndex >= activeQuiz.length) {
+                    showResults();
+                    return;
+                }
+                const questionData = activeQuiz[currentQuestionIndex];
+
+                questionCounterDisplay.textContent = `${currentQuestionIndex + 1}/${activeQuiz.length}`;
+                questionCounterDisplay.classList.remove('facil-bg', 'media-bg', 'dificil-bg');
+                if (questionData.difficulty === 'Fácil') {
+                    questionCounterDisplay.classList.add('facil-bg');
+                } else if (questionData.difficulty === 'Média') {
+                    questionCounterDisplay.classList.add('media-bg');
+                } else if (questionData.difficulty === 'Difícil') {
+                    questionCounterDisplay.classList.add('dificil-bg');
+                }
+                
+                questionEl.textContent = questionData.question;
+                
+                questionData.options.forEach((option, index) => {
+                    const li = document.createElement('li');
+                    li.textContent = option;
+                    li.classList.add('quiz-option');
+                    li.dataset.index = index;
+                    li.addEventListener('click', selectAnswer);
+                    optionsEl.appendChild(li);
+                });
+                startTimer();
+            }
+
+            function resetState() {
+                clearTimeout(questionTimer);
+                clearInterval(countdownInterval);
+                while(optionsEl.firstChild) {
+                    optionsEl.removeChild(optionsEl.firstChild);
+                }
+                document.body.classList.remove('correct-bg', 'incorrect-bg');
+            }
+            
+            function selectAnswer(e) {
+                clearTimeout(questionTimer);
+                clearInterval(countdownInterval);
+
+                const selectedOption = e ? e.target : null;
+                Array.from(optionsEl.children).forEach(option => option.removeEventListener('click', selectAnswer));
+
+                const currentQuestion = activeQuiz[currentQuestionIndex];
+                const correctIndex = currentQuestion.correctAnswer;
+                let isCorrect = false;
+
+                if(selectedOption && parseInt(selectedOption.dataset.index) === correctIndex) {
+                    isCorrect = true;
+                }
+                
+                Array.from(optionsEl.children).forEach((optionNode, index) => {
+                    optionNode.classList.add('disabled');
+                    if (index === correctIndex) {
+                        optionNode.classList.add('correct-answer');
+                    }
+                });
+
+                if (isCorrect) {
+                    score++;
+                    if(selectedOption) selectedOption.classList.add('correct-answer');
+                    document.body.classList.add('correct-bg');
+                    if (!correctlyAnsweredIds.includes(currentQuestion.id)) {
+                        correctlyAnsweredIds.push(currentQuestion.id);
+                        saveProgress();
+                        updateProgressBar();
+                    }
+                } else {
+                    if (selectedOption) {
+                        selectedOption.classList.add('incorrect-answer');
+                    }
+                    missedTopics.push(currentQuestion.topic);
+                    document.body.classList.add('incorrect-bg');
+                }
+
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if(currentQuestionIndex < activeQuiz.length) {
+                        showQuestion();
+                    } else {
+                        showResults();
+                    }
+                }, 2500); 
+            }
+            
+            function showResults() {
+                resetState();
+                quizContainer.classList.add('hidden');
+                resultsContainer.classList.remove('hidden');
+
+                const percentage = activeQuiz.length > 0 ? Math.round((score / activeQuiz.length) * 100) : 0;
+                document.getElementById('quiz-percentage').textContent = `${percentage}%`;
+                document.getElementById('stat-correct-count').textContent = `✔️ ${score} Acertos`;
+                document.getElementById('stat-incorrect-count').textContent = `❌ ${activeQuiz.length - score} Erros`;
+                
+                const missedListEl = document.getElementById('missed-topics-list');
+                missedListEl.innerHTML = '';
+                
+                if (missedTopics.some(t => t)) {
+                     const uniqueMissedTopics = [...new Set(missedTopics.filter(t => t))];
+                     uniqueMissedTopics.forEach(topicName => {
+                         const targetCard = Array.from(document.querySelectorAll('.topic-card .summary'))
+                             .find(s => s.textContent.trim() === topicName)?.parentElement;
+                         if (targetCard) {
+                             const bubble = document.createElement('li');
+                             bubble.textContent = topicName;
+                             bubble.classList.add('missed-topic-bubble');
+                             bubble.addEventListener('click', (e) => {
+                                 e.currentTarget.classList.add('visited-topic');
+                                 targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                 if (!targetCard.classList.contains('is-open')) {
+                                     toggleAccordion(targetCard);
+                                 }
+                             });
+                             missedListEl.appendChild(bubble);
+                         }
+                     });
+                } else {
+                     const congrats = document.createElement('li');
+                     if (activeQuiz.length > 0 && score === activeQuiz.length) {
+                         congrats.textContent = "Parabéns, você acertou tudo!";
+                         congrats.classList.add('text-green-600', 'font-semibold');
+                     } else {
+                         congrats.textContent = "Você não errou nenhuma questão com tópico associado. Bom trabalho!";
+                     }
+                     missedListEl.appendChild(congrats);
+                }
+                 checkCompletion();
+            }
+            
+            function resetProgress() {
+                if (confirm("Você tem certeza que deseja zerar todo o seu progresso? Esta ação não pode ser desfeita.")) {
+                    localStorage.removeItem('enzymequiz_correctlyAnsweredIds');
+                    correctlyAnsweredIds = [];
+                    updateProgressBar();
+                    checkCompletion();
+                    alert("Seu progresso foi zerado com sucesso!");
+                }
+            }
+
+            startBtn.addEventListener('click', startQuiz);
+            restartBtn.addEventListener('click', () => {
+                resultsContainer.classList.add('hidden');
+                startArea.classList.remove('hidden');
+                checkCompletion();
+            });
+            resetBtn.addEventListener('click', resetProgress);
+
+            loadProgress();
+        });
+    </script>
+</body>
+</html>
